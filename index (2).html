@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Telegram Stars</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:light;--text:#1d1d1f;--mute:#6e6e73;--blue:#0066d6;--glass:rgba(255,255,255,.75);--line:rgba(0,0,0,.1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:linear-gradient(160deg,#2b2f8f,#8a4fc0 45%,#f08a6c) fixed;color:var(--text);font:15px/1.35 -apple-system,"SF Pro Text",Roboto,sans-serif;padding:14px 12px calc(14px + env(safe-area-inset-bottom))}
+main{max-width:420px;margin:auto;background:rgba(240,240,244,.9);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
+.bar i:nth-child(2){background:#febc2e}
+.bar i:nth-child(3){background:#28c840}
+.bar b{flex:1;text-align:center;font-size:13px;margin-right:60px}
+section{padding:14px}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit;border:0}
+button{cursor:pointer;background:var(--glass);box-shadow:0 0 0 .5px var(--line),0 1px 3px rgba(0,0,0,.12)}
+button:active{filter:brightness(.92)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero{text-align:center;padding:8px 0 18px}
+.hero b{display:block;font-size:28px}
+.hero span{color:var(--mute)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pack{border-radius:12px;padding:14px}
+.pack b{display:block;font-size:22px}
+.pack span{color:var(--blue);font-weight:600}
+.main{width:100%;background:var(--blue);color:#fff;font-weight:600;border-radius:10px;padding:13px;margin-top:12px}
+.main:disabled{opacity:.4}
+.back{border-radius:8px;width:36px;height:30px;margin-bottom:10px}
+.box{background:var(--glass);border-radius:12px;padding:20px 14px;text-align:center;margin-bottom:12px}
+.box b{display:block;font-size:40px}
+.box small{color:var(--mute)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{border-radius:10px;height:50px;font-size:21px}
+label{display:block;color:var(--mute);margin:4px 0 6px}
+input{width:100%;background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:8px;padding:12px;margin-bottom:12px}
+.method{display:block;width:100%;text-align:left;padding:14px;border-radius:10px;margin-bottom:8px}
+.method[aria-pressed=true]{background:var(--blue);color:#fff}
+#msg{text-align:center;color:var(--mute);margin-top:12px}
+/* жидкое стекло */
+main{position:relative;z-index:1;background:rgba(245,245,250,.68);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border-radius:26px;box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px rgba(255,255,255,.6),0 20px 50px rgba(0,0,0,.3)}
+.pack,.box,.pad button,.method:not([aria-pressed=true]),.back{background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.4) 55%,rgba(255,255,255,.7));box-shadow:inset 0 1px 1px #fff,inset 0 0 8px rgba(255,255,255,.6),0 4px 12px rgba(40,30,90,.14)}
+.pack,.box,.method{border-radius:18px}
+.pad button{border-radius:25px}
+.main{border-radius:26px;background:linear-gradient(#1a7fe8,#005bc4);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 6px 16px rgba(0,90,200,.35)}
+/* растения и пузыри */
+.plant{position:fixed;pointer-events:none;width:150px;height:200px}
+.p1{left:-40px;bottom:-20px;transform:rotate(18deg)}
+.p2{right:-45px;bottom:-10px;transform:rotate(-25deg) scale(1.15)}
+.p3{right:-48px;top:-55px;transform:rotate(205deg) scale(.7);z-index:2}
+.orb{position:fixed;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,rgba(255,255,255,.25) 25%,rgba(255,255,255,.08) 70%,rgba(255,255,255,.5))}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<path id="leaf" d="M0 0C-22-18-18-45 0-62C18-45 22-18 0 0Z"/>
+<symbol id="branch" viewBox="0 0 150 200"><path d="M70 200Q78 120 76 35" fill="none" stroke="#27754a" stroke-width="4"/><use href="#leaf" transform="translate(73 160) rotate(-65) scale(1)" fill="#2f8f5b"/><use href="#leaf" transform="translate(76 140) rotate(60) scale(1.05)" fill="#3fae6a"/><use href="#leaf" transform="translate(74 112) rotate(-52) scale(1.1)" fill="#4cbb73"/><use href="#leaf" transform="translate(78 88) rotate(48) scale(0.95)" fill="#2f8f5b"/><use href="#leaf" transform="translate(76 62) rotate(-40) scale(0.85)" fill="#3fae6a"/><use href="#leaf" transform="translate(78 45) rotate(32) scale(0.75)" fill="#4cbb73"/><use href="#leaf" transform="translate(76 35) rotate(-4) scale(0.7)" fill="#5fcb82"/></symbol>
+</svg>
+<svg class="plant p1" aria-hidden="true"><use href="#branch"/></svg>
+<svg class="plant p2" aria-hidden="true"><use href="#branch"/></svg>
+<svg class="plant p3" aria-hidden="true"><use href="#branch"/></svg>
+<i class="orb" style="width:90px;height:90px;left:-25px;top:30%"></i>
+<i class="orb" style="width:54px;height:54px;right:-10px;top:55%"></i>
+<i class="orb" style="width:36px;height:36px;left:18%;bottom:6%"></i>
+<main>
+  <div class="bar"><i></i><i></i><i></i><b>Telegram Stars</b></div>
+  <section id="home">
+    <div class="hero"><b>★ Купить звёзды</b><span>На любой аккаунт, от 14 грн</span></div>
+    <div class="grid" id="packs"></div>
+    <button class="main" id="toCustom">Своё количество</button>
+  </section>
+
+  <section id="custom" hidden>
+    <button class="back" aria-label="Назад">‹</button>
+    <div class="box"><b id="amount">0 ★</b><small id="hint"></small></div>
+    <div class="pad" id="pad"></div>
+    <button class="main" id="next" disabled>Продолжить</button>
+  </section>
+
+  <section id="pay" hidden>
+    <button class="back" aria-label="Назад">‹</button>
+    <div class="box"><b id="sum"></b><small id="stars"></small></div>
+    <label for="user">Кому отправить звёзды</label>
+    <input id="user" placeholder="@username" autocapitalize="off" autocomplete="off">
+    <button class="method" data-m="card" aria-pressed="true">💳 Банковская карта</button>
+    <button class="method" data-m="ton" aria-pressed="false">💎 TON</button>
+    <button class="main" id="buy">Оплатить</button>
+    <p id="msg" role="status"></p>
+  </section>
+</main>
+
+<script>
+// Адрес вашего сервера, который создаёт счёт. Пока пусто — демо-режим.
+const API_URL = "";
+
+const PACKS = [[13,14],[26,24],[50,43],[100,78],[500,390],[1000,740]];
+const MIN = 13, MAX = 100000;
+const tg = window.Telegram?.WebApp;
+const inTg = !!tg?.initData;
+const $ = id => document.getElementById(id);
+let qty = 0, typed = "", method = "card", from = "home", screen = "home";
+
+// Цена своего количества: по курсу ближайшего меньшего пакета,
+// но не дороже любого пакета побольше.
+function price(n){
+  const [c,p] = [...PACKS].reverse().find(([c]) => c <= n) || PACKS[0];
+  return Math.min(Math.ceil(n*p/c), ...PACKS.filter(([c]) => c > n).map(x => x[1]));
+}
+
+function show(id){
+  screen = id;
+  ["home","custom","pay"].forEach(s => $(s).hidden = s !== id);
+  if(inTg) id === "home" ? tg.BackButton.hide() : tg.BackButton.show();
+  scrollTo(0,0);
+}
+const back = () => show(screen === "pay" ? from : "home");
+
+function checkout(n){
+  from = screen; qty = n;
+  $("sum").textContent = price(n) + " грн";
+  $("stars").textContent = n + " ★";
+  $("msg").textContent = "";
+  show("pay");
+}
+
+PACKS.forEach(([n,p]) => {
+  const b = document.createElement("button");
+  b.className = "pack";
+  b.innerHTML = `<b>★ ${n}</b><span>${p} грн</span>`;
+  b.onclick = () => checkout(n);
+  $("packs").append(b);
+});
+
+function update(){
+  const n = +typed, ok = n >= MIN && n <= MAX;
+  $("amount").textContent = n + " ★";
+  $("hint").textContent = ok ? price(n) + " грн" : `От ${MIN} до ${MAX} звёзд`;
+  $("next").disabled = !ok;
+}
+
+["1","2","3","4","5","6","7","8","9","C","0","⌫"].forEach(k => {
+  const b = document.createElement("button");
+  b.textContent = k;
+  b.onclick = () => {
+    if(k === "C") typed = "";
+    else if(k === "⌫") typed = typed.slice(0,-1);
+    else if(+(typed+k) <= MAX) typed = String(+(typed+k));
+    tg?.HapticFeedback?.impactOccurred("light");
+    update();
+  };
+  $("pad").append(b);
+});
+update();
+
+document.querySelectorAll(".method").forEach(b => b.onclick = () => {
+  method = b.dataset.m;
+  document.querySelectorAll(".method").forEach(x => x.setAttribute("aria-pressed", x === b));
+});
+
+$("buy").onclick = async () => {
+  const username = $("user").value.trim().replace(/^@/,"");
+  const say = t => $("msg").textContent = t;
+  if(!/^\w{4,32}$/.test(username)) return say("Введите корректный @username");
+  if(!API_URL) return say("Демо-режим: оплата ещё не подключена");
+  $("buy").disabled = true;
+  say("Создаём счёт…");
+  try{
+    // Цену сервер должен считать сам и проверять initData
+    const r = await fetch(API_URL, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({stars:qty, username, method, initData:tg?.initData})
+    });
+    if(!r.ok) throw 0;
+    const {payUrl} = await r.json();
+    inTg ? tg.openLink(payUrl) : location.href = payUrl;
+    say("Завершите оплату на открывшейся странице");
+  }catch{
+    say("Не удалось создать счёт. Попробуйте ещё раз");
+  }
+  $("buy").disabled = false;
+};
+
+$("toCustom").onclick = () => show("custom");
+$("next").onclick = () => checkout(+typed);
+document.querySelectorAll(".back").forEach(b => { b.onclick = back; b.hidden = inTg; });
+if(inTg){
+  tg.ready(); tg.expand();
+  tg.setHeaderColor("#2b2f8f"); tg.setBackgroundColor("#2b2f8f");
+  tg.BackButton.onClick(back);
+  const u = tg.initDataUnsafe.user?.username;
+  if(u) $("user").value = "@" + u;
+}
+</script>
+</body>
+</html>
